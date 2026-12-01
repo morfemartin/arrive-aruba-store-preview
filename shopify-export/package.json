@@ -1,0 +1,12 @@
+{
+  "name": "arrive-aruba-shopify-export",
+  "private": true,
+  "description": "Renders the Arrive Aruba Shopify theme into a static site for GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs --theme ../../arrive-aruba-shopify-theme --out ../docs --base /arrive-aruba-store-preview"
+  },
+  "dependencies": {
+    "liquidjs": "10.31.0"
+  }
+}

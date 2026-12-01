@@ -1,0 +1,136 @@
+{
+  "_note": "Snapshot of the Arrive Aruba Shopify store (Admin API), used to render the theme statically. Refresh with the Shopify Admin API when the catalog changes.",
+  "shop": {
+    "name": "Arrive Aruba",
+    "url": "https://www.arrivearuba.com",
+    "email": "hello@arrivearuba.com",
+    "currency": "USD",
+    "store_id": "69877334064",
+    "privacy_policy_url": "https://checkout.shopify.com/69877334064/policies/38025855024.html?locale=en"
+  },
+  "menus": {
+    "main-menu": [
+      { "title": "Home", "url": "/" },
+      { "title": "Catalog", "url": "/collections/all" },
+      { "title": "Contact", "url": "/pages/contact" },
+      { "title": "Island Story", "url": "/pages/island-story" }
+    ],
+    "footer": [
+      { "title": "Search", "url": "/search" },
+      { "title": "Your Privacy Choices", "url": "/pages/data-sharing-opt-out" }
+    ],
+    "footer-help": []
+  },
+  "shop_images": {
+    "2.png": { "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/2.png?v=1786326612", "width": 1122, "height": 1402, "alt": "" },
+    "BANNER_FACEBOOK_7446faf6-628a-4f95-820e-247ef86f0cfd.png": { "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/BANNER_FACEBOOK_7446faf6-628a-4f95-820e-247ef86f0cfd.png?v=1786476087", "width": 1167, "height": 657, "alt": "" },
+    "WhatsAppImage2026-10-01at8.02.08PM.jpg": { "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/WhatsAppImage2026-10-01at8.02.08PM.jpg?v=1790975664", "width": 1080, "height": 1080, "alt": "" },
+    "arrive-aruba-full-zip-hoodie-blue-front.jpg": { "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-full-zip-hoodie-blue-front.jpg?v=1791327729", "width": 1350, "height": 1350, "alt": "" },
+    "arrive-aruba-performance-pique-polo-marsh-green-front_7c4a1c68-996c-4872-89be-7820669d881a.jpg": { "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-performance-pique-polo-marsh-green-front_7c4a1c68-996c-4872-89be-7820669d881a.jpg?v=1791327728", "width": 1350, "height": 1350, "alt": "" }
+  },
+  "collections": [
+    { "handle": "frontpage", "title": "Home page", "description": "", "products": ["arrive-aruba-crew-tee", "medium-fit-full-zip-hoodie"] },
+    { "handle": "new-arrivals", "title": "New Arrivals", "description": "", "products": ["arrive-aruba-crew-tee", "medium-fit-full-zip-hoodie", "short-sleeve-polo-polo"] },
+    { "handle": "resort", "title": "Resort", "description": "", "products": ["arrive-aruba-crew-tee", "medium-fit-full-zip-hoodie", "short-sleeve-polo-polo"] },
+    { "handle": "travel-layers", "title": "Travel Layers", "description": "", "products": ["arrive-aruba-crew-tee", "medium-fit-full-zip-hoodie", "short-sleeve-polo-polo"] }
+  ],
+  "pages": [
+    { "handle": "contact", "title": "Contact", "template_suffix": "contact", "body": "" },
+    { "handle": "island-story", "title": "Island Story", "template_suffix": "island", "body": "<p>The story behind Arrive Aruba, a resortwear brand shaped by the feeling of arrival, island life, and the moments travelers take home with them.</p>" }
+  ],
+  "products": [
+    {
+      "id": 10301655351344,
+      "handle": "arrive-aruba-crew-tee",
+      "title": "Arrive Aruba Crew Tee",
+      "vendor": "Arrive Aruba",
+      "type": "",
+      "tags": ["UPF 50+"],
+      "description": "<p dir=\"ltr\">Made for the first warm afternoon on the island, and every one after. A regular-fit tee in soft, matte jersey that stays light in the Aruba heat, finished with the Arrive Aruba mark on the chest and a small divi-divi tree by the hem.</p>\n<p dir=\"ltr\"><strong>Details</strong></p>\n<ul dir=\"ltr\">\n<li>Regular fit: easy through the body</li>\n<li>Soft matte jersey with a cotton-like feel</li>\n<li>Light jersey with a little stretch</li>\n<li>Arrive Aruba mark embroidered on the left chest in warm gold thread</li>\n<li>Divi-divi tree embroidered at the lower right hem</li>\n<li>Self-fabric neckband and twin-needle hems for a clean finish</li>\n</ul>\n<p dir=\"ltr\"><strong>Fabric &amp; composition</strong></p>\n<ul dir=\"ltr\">\n<li>91% polyester, 9% spandex</li>\n<li>Single jersey knit</li>\n</ul>\n<p dir=\"ltr\"><strong>Care</strong></p>\n<ul dir=\"ltr\">\n<li>Machine wash cold, inside out, with similar colors</li>\n<li>Do not bleach</li>\n<li>Do not use fabric softener</li>\n<li>Tumble dry low or hang to dry</li>\n<li>Do not iron directly on the embroidery</li>\n<li>Do not dry clean</li>\n</ul>",
+      "options": [
+        { "name": "Color", "values": [ { "name": "Orange", "swatch": "#FF8A00" }, { "name": "Cream", "swatch": "#f0f0e5" } ] },
+        { "name": "Size", "values": [ { "name": "XS" }, { "name": "S" }, { "name": "M" }, { "name": "L" }, { "name": "XL" }, { "name": "2XL" } ] }
+      ],
+      "media": [
+        { "id": 46718334664752, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-upf-50-performance-tee-cannoli-cream-front_432837d5-8df4-4834-8e32-3742ca009767.png?v=1794951623", "width": 1254, "height": 1254, "alt": "Arrive Aruba UPF 50+ performance crew neck T-shirt in Cannoli Cream, front view with embroidered logo on the left chest and divi-divi tree at the hem" },
+        { "id": 46718334599216, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-upf-50-performance-tee-cannoli-cream-divi-divi-embroidery-detail_de5a37a5-4fd6-4527-a5ce-1e8b6a27d1d7.png?v=1794951624", "width": 1254, "height": 1254, "alt": "Close-up of the gold divi-divi tree embroidery and double-stitched hem on the Arrive Aruba Cannoli Cream performance tee" },
+        { "id": 46718334631984, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-upf-50-performance-tee-cannoli-cream-back_764efe07-5dbe-4712-871b-e2648718f8c2.png?v=1794951623", "width": 1254, "height": 1254, "alt": "Arrive Aruba UPF 50+ performance crew neck T-shirt in Cannoli Cream, clean back view" },
+        { "id": 46718334828592, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-upf-50-performance-tee-mock-orange-front_0e11f854-f2ae-4e12-9a07-9bfcc1b37cb5.png?v=1794951637", "width": 1254, "height": 1254, "alt": "Arrive Aruba UPF 50+ performance crew neck T-shirt in Mock Orange, front view with white embroidered logo on the left chest and divi-divi tree at the hem" },
+        { "id": 46718334861360, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-upf-50-performance-tee-mock-orange-back_97888171-3f07-424e-aa00-349256da200f.png?v=1794951637", "width": 1254, "height": 1254, "alt": "Arrive Aruba UPF 50+ performance crew neck T-shirt in Mock Orange, clean back view" },
+        { "id": 46718334894128, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-upf-50-performance-tee-mock-orange-divi-divi-embroidery-detail_f5040246-e29d-48d3-bd3d-cd40eec9fd76.png?v=1794951638", "width": 1254, "height": 1254, "alt": "Close-up of the white divi-divi tree embroidery and double-stitched hem on the Arrive Aruba Mock Orange performance tee" },
+        { "id": 46718335057968, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-upf-50-sun-protection-hangtag.png?v=1794951647", "width": 1254, "height": 1254, "alt": "Arrive Aruba UPF 50+ sun protection hangtag with divi-divi tree illustration" }
+      ],
+      "variants": [
+        { "id": 50705702879280, "options": ["Orange", "XS"], "price": "50.00", "available": true, "media": 46718334828592 },
+        { "id": 50705702912048, "options": ["Orange", "S"], "price": "50.00", "available": true, "media": 46718334828592 },
+        { "id": 50705702944816, "options": ["Orange", "M"], "price": "50.00", "available": true, "media": 46718334828592 },
+        { "id": 50705702977584, "options": ["Orange", "L"], "price": "50.00", "available": true, "media": 46718334828592 },
+        { "id": 50705703010352, "options": ["Orange", "XL"], "price": "50.00", "available": true, "media": 46718334828592 },
+        { "id": 50705703043120, "options": ["Orange", "2XL"], "price": "50.00", "available": true, "media": 46718334828592 },
+        { "id": 50705703075888, "options": ["Cream", "XS"], "price": "50.00", "available": true, "media": 46718334664752 },
+        { "id": 50705703108656, "options": ["Cream", "S"], "price": "50.00", "available": true, "media": 46718334664752 },
+        { "id": 50705703141424, "options": ["Cream", "M"], "price": "50.00", "available": true, "media": 46718334664752 },
+        { "id": 50705703174192, "options": ["Cream", "L"], "price": "50.00", "available": true, "media": 46718334664752 },
+        { "id": 50705703206960, "options": ["Cream", "XL"], "price": "50.00", "available": true, "media": 46718334664752 },
+        { "id": 50705703239728, "options": ["Cream", "2XL"], "price": "50.00", "available": true, "media": 46718334664752 }
+      ]
+    },
+    {
+      "id": 10298323861552,
+      "handle": "medium-fit-full-zip-hoodie",
+      "title": "Medium Fit Full Zip Hoodie",
+      "vendor": "Arrive Aruba",
+      "type": "",
+      "tags": [],
+      "description": "<p dir=\"ltr\"><strong>The island stays with you.</strong></p>\n<p dir=\"ltr\">A full-zip hoodie in soft, heavyweight French terry, cut in a medium fit that layers easily from cool evenings to early flights home. Finished with a custom engraved zip pull, matte silver hardware and a discreet embroidered Arrive Aruba mark on the chest.</p>\n<p dir=\"ltr\"><strong>Details</strong></p>\n<ul dir=\"ltr\">\n<li>Fabric: French terry, 80% cotton, 20% polyester, 300 g/m², pre-washed</li>\n<li>Cuffs and hem: 1x1 rib, 95% cotton, 5% elastane</li>\n<li>Medium fit, unisex</li>\n<li>Double-layer hood with round drawcord and custom matte silver cord ends</li>\n<li>YKK metal zip with custom engraved \"A\" pull</li>\n<li>Split kangaroo pocket</li>\n<li>Embroidered Arrive Aruba logo on the left chest and a small embroidered sun mark at the back neck</li>\n<li>Nickel-free hardware</li>\n<li>Made in Turkey</li>\n</ul>\n<p dir=\"ltr\"><strong>Care:</strong> Machine wash cold, gentle cycle, max 30 °C, with similar colors and inside out. Do not bleach. Do not tumble dry; line dry in shade, flat or hanging. Do not wring or dry clean. Do not iron directly; if needed, iron on low heat inside out, with no direct steam on the embroidery.</p>",
+      "options": [
+        { "name": "Size", "values": [ { "name": "XS" }, { "name": "S" }, { "name": "M" }, { "name": "L" }, { "name": "XL" }, { "name": "2XL" } ] },
+        { "name": "Color", "values": [ { "name": "Blue", "swatch": "#005BD3" } ] }
+      ],
+      "media": [
+        { "id": 46198659612720, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-full-zip-hoodie-blue-front.jpg?v=1791327729", "width": 1350, "height": 1350, "alt": "Arrive Aruba blue full-zip hoodie, front view with embroidered chest logo and split kangaroo pocket." },
+        { "id": 46198660169776, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-full-zip-hoodie-blue-back.jpg?v=1791327728", "width": 1350, "height": 1350, "alt": "Arrive Aruba blue full-zip hoodie, back view with small embroidery below the hood." },
+        { "id": 46198660005936, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-full-zip-hoodie-blue-logo-zipper-detail.jpg?v=1791327728", "width": 1446, "height": 1446, "alt": "Close-up of the blue Arrive Aruba full-zip hoodie showing the chest embroidery, zipper pull and drawcord end." }
+      ],
+      "variants": [
+        { "id": 50660413997104, "options": ["XS", "Blue"], "price": "70.00", "available": true },
+        { "id": 50660402790448, "options": ["S", "Blue"], "price": "70.00", "available": true },
+        { "id": 50660402823216, "options": ["M", "Blue"], "price": "70.00", "available": true },
+        { "id": 50660402855984, "options": ["L", "Blue"], "price": "70.00", "available": true },
+        { "id": 50660402888752, "options": ["XL", "Blue"], "price": "70.00", "available": true },
+        { "id": 50660402921520, "options": ["2XL", "Blue"], "price": "70.00", "available": true }
+      ]
+    },
+    {
+      "id": 10298317602864,
+      "handle": "short-sleeve-polo-polo",
+      "title": "Short Sleeve Polo – Performance Piqué",
+      "vendor": "Arrive Aruba",
+      "type": "",
+      "tags": ["UPF 50+"],
+      "description": "<p dir=\"ltr\"><strong>Effortless from the first step on the island.</strong></p>\n<p dir=\"ltr\">A classic polo in performance piqué knit, made to keep its shape and move with you from the airport to the sunset. Finished with custom pearlescent buttons engraved with the Arrive Aruba name and a discreet embroidered mark on the left chest.</p>\n<p dir=\"ltr\"><strong>Details</strong></p>\n<ul dir=\"ltr\">\n<li>Fabric: 91% polyester, 9% spandex, performance piqué knit</li>\n<li>Regular classic fit</li>\n<li>Three-button placket with custom laser-engraved pearlescent buttons, plus one spare button included</li>\n<li>Embroidered Arrive Aruba logo on the left chest and a small embroidered mark at the back neck</li>\n<li>Closed sides, straight double-stitched hem</li>\n<li>Made in Turkey</li>\n</ul>\n<p dir=\"ltr\"><strong>Care:</strong> Machine wash cold, gentle cycle, max 30 °C, with similar colors and inside out. Do not bleach. Do not tumble dry; line dry in shade, flat or hanging. Do not wring or dry clean. If needed, iron on low heat inside out, with no direct steam on the embroidery.</p>",
+      "options": [
+        { "name": "Color", "values": [ { "name": "Blue", "swatch": "#005BD3" }, { "name": "Marsh Green", "swatch": "#92af88" } ] },
+        { "name": "Size", "values": [ { "name": "S" }, { "name": "M" }, { "name": "L" }, { "name": "XL" } ] }
+      ],
+      "media": [
+        { "id": 46198785900592, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-performance-pique-polo-blue-front_5ba20f58-464d-44cc-bf22-d199672f76dd.jpg?v=1791327728", "width": 1350, "height": 1350, "alt": "" },
+        { "id": 46198664658992, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-performance-pique-polo-blue-collar-buttons-detail.jpg?v=1791327728", "width": 1350, "height": 1350, "alt": "Close-up of the blue Arrive Aruba performance piqué polo collar, buttons and embroidery." },
+        { "id": 46198810902576, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-performance-pique-polo-blue-back.jpg?v=1791327728", "width": 1350, "height": 1350, "alt": "" },
+        { "id": 46198783934512, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-performance-pique-polo-marsh-green-front_7c4a1c68-996c-4872-89be-7820669d881a.jpg?v=1791327728", "width": 1350, "height": 1350, "alt": "" },
+        { "id": 46198663839792, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-performance-pique-polo-marsh-green-back.jpg?v=1791327728", "width": 1350, "height": 1350, "alt": "Arrive Aruba performance piqué polo in Marsh Green, back view with small neck embroidery." },
+        { "id": 46198664298544, "url": "https://cdn.shopify.com/s/files/1/0698/7733/4064/files/arrive-aruba-performance-pique-polo-marsh-green-collar-buttons-detail.jpg?v=1791327728", "width": 1350, "height": 1350, "alt": "Close-up of the Marsh Green Arrive Aruba performance piqué polo collar, buttons and embroidery." }
+      ],
+      "variants": [
+        { "id": 50660385816624, "options": ["Blue", "S"], "price": "60.00", "available": true, "media": 46198785900592 },
+        { "id": 50660389421104, "options": ["Blue", "M"], "price": "60.00", "available": true, "media": 46198785900592 },
+        { "id": 50660389453872, "options": ["Blue", "L"], "price": "60.00", "available": true, "media": 46198785900592 },
+        { "id": 50660389486640, "options": ["Blue", "XL"], "price": "60.00", "available": true, "media": 46198785900592 },
+        { "id": 50660389519408, "options": ["Marsh Green", "S"], "price": "60.00", "available": true, "media": 46198783934512 },
+        { "id": 50660389552176, "options": ["Marsh Green", "M"], "price": "60.00", "available": true, "media": 46198783934512 },
+        { "id": 50660389584944, "options": ["Marsh Green", "L"], "price": "60.00", "available": true, "media": 46198783934512 },
+        { "id": 50660389617712, "options": ["Marsh Green", "XL"], "price": "60.00", "available": true, "media": 46198783934512 }
+      ]
+    }
+  ]
+}
