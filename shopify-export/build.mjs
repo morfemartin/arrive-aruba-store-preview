@@ -20,6 +20,11 @@ const args = Object.fromEntries(
 const THEME = path.resolve(args.theme || path.join(here, '..', '..', 'arrive-aruba-shopify-theme'));
 const OUT = path.resolve(args.out || path.join(here, '..', 'docs'));
 const BASE = (args.base ?? '/arrive-aruba-store-preview').replace(/\/$/, '');
+// Optional: replace the home page's video hero with the 3D window Journey from
+// arrive-aruba-3d-journey. --journey points at that repository; --journey-url is
+// where its files (figma-hero.css, journey-organic.*, vendor/, preview-assets/) are served.
+const JOURNEY = args.journey ? path.resolve(args.journey) : null;
+const JOURNEY_URL = (args['journey-url'] ?? `${BASE}/`).replace(/\/?$/, '/');
 const data = JSON.parse(fs.readFileSync(path.join(here, 'store-data.json'), 'utf8'));
 const LIVE = data.shop.url.replace(/\/$/, '');
 
@@ -453,7 +458,7 @@ engine.registerTag('sections', {
     for (const id of group.order) {
       const conf = group.sections[id];
       if (conf.disabled) continue;
-      out.push(yield renderSection(conf.type, `sections--${THEME_ID}__${id}`, conf, ctx.getAll()));
+      out.push(yield renderSection(conf.type, `sections--${THEME_ID}__${id}`, conf, ctx.getAll(), `shopify-section-group-${name}`));
     }
     emitter.write(out.join('\n'));
   },
@@ -506,7 +511,7 @@ const resolveSettings = (defs = [], values = {}) => {
   return out;
 };
 
-async function renderSection(type, id, conf, scope) {
+async function renderSection(type, id, conf, scope, groupClass = '') {
   const entry = loadSection(type);
   if (!entry) return '';
   const { schema } = entry;
@@ -520,7 +525,7 @@ async function renderSection(type, id, conf, scope) {
   const section = { id, type, settings: resolveSettings(schema.settings, conf.settings || {}), blocks, location: 'template', index: 1 };
   const html = await engine.render(entry.tpl, { section }, { globals: scope });
   const tag = schema.tag || 'div';
-  const cls = ['shopify-section', schema.class].filter(Boolean).join(' ');
+  const cls = ['shopify-section', groupClass, schema.class].filter(Boolean).join(' ');
   return `<${tag} id="shopify-section-${id}" class="${cls}">\n${html}\n</${tag}>`;
 }
 
@@ -542,14 +547,72 @@ async function renderPage({ template, templateName, suffix = '', pageType, pathN
     content_for_header: `<script>window.ArriveStatic=${JSON.stringify({ base: BASE, store: LIVE })};</script><script src="${BASE}/static-store.js"></script>`,
     ...scope,
   };
+  const useJourney = JOURNEY && pageType === 'index';
+  if (useJourney) baseScope.content_for_header += journeyHead();
   const parts = [];
+  let journeyOpen = false;
   for (const id of tpl.order) {
     const conf = tpl.sections[id];
     if (conf.disabled) continue;
+    if (useJourney && conf.type === 'hero-video') {
+      // The Journey's CSS hands off to the next scene through `.aa-figma-hero + #shop`.
+      parts.push(journeyHero(), '<div id="shop">');
+      journeyOpen = true;
+      continue;
+    }
     parts.push(await renderSection(conf.type, `template--${THEME_ID}__${id}`, conf, baseScope));
   }
+  if (journeyOpen) parts.push('</div>');
   const html = await engine.render(layoutTpl, { content_for_layout: parts.join('\n') }, { globals: baseScope });
   return html;
+}
+
+// ---------------------------------------------------------------- 3D Journey hero
+
+const journeySource = () => fs.readFileSync(path.join(JOURNEY, 'Arrive Aruba - Homepage.dc.html'), 'utf8');
+
+function journeyHero() {
+  const html = journeySource();
+  const start = html.indexOf('<section\n  class="aa-figma-hero');
+  const end = html.indexOf('</section>', start);
+  if (start < 0 || end < 0) throw new Error('Journey hero section not found in the 3D homepage');
+  return html.slice(start, end + '</section>'.length)
+    .replace(/onClick="\{\{[^}]*\}\}"/g, '')
+    .replace(/href="index\.html\?view=web"/g, `href="${BASE}/"`)
+    .replace(/(src|srcset|href|data-manifest|data-fallback-poster|poster)="preview-assets\//g, `$1="${JOURNEY_URL}preview-assets/`);
+}
+
+function journeyHead() {
+  const html = journeySource();
+  const version = (file) => (html.match(new RegExp(`${file.replace('.', '\\.')}\\?v=([\\w.-]+)`)) || [])[1];
+  const v = (file) => (version(file) ? `?v=${version(file)}` : '');
+  return `
+<link rel="preload" as="image" href="${JOURNEY_URL}preview-assets/figma-hero/atmosphere-desktop.png" fetchpriority="high">
+<link rel="preload" as="image" href="${JOURNEY_URL}preview-assets/journey-organic/mobile/poster.webp" fetchpriority="high">
+<link rel="stylesheet" href="${JOURNEY_URL}figma-hero.css${v('figma-hero.css')}">
+<link rel="stylesheet" href="${JOURNEY_URL}journey-organic.css${v('journey-organic.css')}">
+<script src="${JOURNEY_URL}vendor/gsap.min.js" defer></script>
+<script src="${JOURNEY_URL}vendor/ScrollTrigger.min.js" defer></script>
+<script src="${JOURNEY_URL}journey-organic.js${v('journey-organic.js')}" defer></script>
+<style>
+  /* The store header stays on screen through the Journey, light over the sky and
+     cream once the Journey has handed off — as in the 3D prototype's own header. */
+  .template-index .site-header--overlay { position: fixed; z-index: 100; background: linear-gradient(to bottom, rgba(5,12,18,.26) 0%, rgba(5,12,18,0) 100%); }
+  .template-index .site-header--overlay.is-scrolled { background: linear-gradient(to bottom, rgba(240,240,229,.42) 0%, rgba(240,240,229,.16) 54%, rgba(240,240,229,0) 100%); }
+  .template-index .shopify-section-group-header-group { z-index: 100; }
+  #shop > .shopify-section:first-child { position: relative; }
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var header = document.querySelector('[data-header].site-header--overlay');
+    var hero = document.querySelector('.aa-figma-hero');
+    if (!header || !hero) return;
+    var update = function () { header.classList.toggle('is-scrolled', hero.getBoundingClientRect().bottom < 76); };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>`;
 }
 
 // ---------------------------------------------------------------- output
@@ -597,7 +660,14 @@ pageJobs.push(['cart/index.html', { template: 'cart', pageType: 'cart', pathName
 pageJobs.push(['search/index.html', { template: 'search', pageType: 'search', pathName: '/search', title: 'Search', scope: { search: { performed: false, terms: '', results: [], results_count: 0 } } }]);
 pageJobs.push(['404.html', { template: '404', pageType: '404', pathName: '/404', title: 'Page not found' }]);
 
-fs.rmSync(OUT, { recursive: true, force: true });
+// --in-place writes into a folder that also holds other files (e.g. the root of
+// arrive-aruba-3d-journey): only the paths this build generates are replaced.
+const GENERATED = ['index.html', '404.html', 'collections', 'products', 'pages', 'policies', 'cart', 'search', 'static-store.js'];
+if ('in-place' in args) {
+  for (const entry of GENERATED) fs.rmSync(path.join(OUT, entry), { recursive: true, force: true });
+} else {
+  fs.rmSync(OUT, { recursive: true, force: true });
+}
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 for (const [rel, job] of pageJobs) {
