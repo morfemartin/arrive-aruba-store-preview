@@ -9,6 +9,7 @@
 //          replaces the server-side features (cart, search, recommendations) in the browser.
 
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Liquid, Drop, Tag, Hash, evalToken } from 'liquidjs';
@@ -28,6 +29,13 @@ const JOURNEY_URL = (args['journey-url'] ?? `${BASE}/`).replace(/\/?$/, '/');
 const data = JSON.parse(fs.readFileSync(path.join(here, 'store-data.json'), 'utf8'));
 const LIVE = data.shop.url.replace(/\/$/, '');
 
+// Content fingerprints for cache busting: GitHub Pages lets browsers keep files for
+// 10 minutes, so every script and stylesheet URL carries a hash of its content.
+const fingerprint = (...files) => {
+  const hash = crypto.createHash('sha1');
+  for (const file of files) if (fs.existsSync(file)) hash.update(fs.readFileSync(file));
+  return hash.digest('hex').slice(0, 10);
+};
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
 const locale = readJson(path.join(THEME, 'locales/en.default.json'));
 const settingsSchema = readJson(path.join(THEME, 'config/settings_schema.json'));
@@ -242,7 +250,7 @@ engine.registerFilter('t', (key, ...rest) => {
   return interpolate(String(value), vars);
 });
 
-const assetUrl = (name) => `${BASE}/assets/${name}`;
+const assetUrl = (name) => `${BASE}/assets/${name}?v=${fingerprint(path.join(THEME, 'assets', name))}`;
 engine.registerFilter('asset_url', assetUrl);
 engine.registerFilter('asset_img_url', assetUrl);
 engine.registerFilter('file_url', (name) => assetUrl(name));
@@ -544,7 +552,7 @@ async function renderPage({ template, templateName, suffix = '', pageType, pathN
     canonical_url: `${LIVE}${pathName === '/' ? '/' : pathName}`,
     page_title: title || '',
     page_description: description || '',
-    content_for_header: `<script>window.ArriveStatic=${JSON.stringify({ base: BASE, store: LIVE })};</script><script src="${BASE}/static-store.js"></script>`,
+    content_for_header: `<script>window.ArriveStatic=${JSON.stringify({ base: BASE, store: LIVE })};</script><script src="${BASE}/static-store.js?v=${fingerprint(path.join(here, 'static-store.js'), path.join(here, 'store-data.json'), path.join(here, 'build.mjs'))}"></script>`,
     ...scope,
   };
   const useJourney = JOURNEY && pageType === 'index';
@@ -598,12 +606,12 @@ function journeyHead() {
   return `
 <link rel="preload" as="image" href="${JOURNEY_URL}preview-assets/figma-hero/atmosphere-desktop.png" fetchpriority="high">
 <link rel="preload" as="image" href="${JOURNEY_URL}preview-assets/journey-organic/mobile/poster.webp" fetchpriority="high">
-<link rel="stylesheet" href="${JOURNEY_URL}figma-hero.css${v('figma-hero.css')}">
-<link rel="stylesheet" href="${JOURNEY_URL}journey-organic.css${v('journey-organic.css')}">
+<link rel="stylesheet" href="${JOURNEY_URL}figma-hero.css?v=${fingerprint(path.join(JOURNEY, 'figma-hero.css'))}">
+<link rel="stylesheet" href="${JOURNEY_URL}journey-organic.css?v=${fingerprint(path.join(JOURNEY, 'journey-organic.css'))}">
 <script src="${JOURNEY_URL}vendor/gsap.min.js" defer></script>
 <script src="${JOURNEY_URL}vendor/ScrollTrigger.min.js" defer></script>
-<script src="${BASE}/journey-organic.storefront.js${v('journey-organic.js')}" defer></script>
-<script src="${BASE}/journey-autoplay.js" defer></script>
+<script src="${BASE}/journey-organic.storefront.js?v=${fingerprint(path.join(JOURNEY, 'journey-organic.js'), path.join(here, 'build.mjs'))}" defer></script>
+<script src="${BASE}/journey-autoplay.js?v=${fingerprint(path.join(here, 'journey-autoplay.js'))}" defer></script>
 <style>
   /* The store header stays on screen through the Journey, light over the sky and
      cream once the Journey has handed off — as in the 3D prototype's own header. */
@@ -624,8 +632,8 @@ function journeyHead() {
      white settles into Cannoli Cream for the store (--aa-flash-cream). */
   .aa-figma-hero[data-journey-organic] {
     --aa-flash-exposure: clamp(0, calc((var(--aa-progress, 0) - 0.56) / 0.22), 1);
-    --aa-flash-white: clamp(0, calc((var(--aa-progress, 0) - 0.66) / 0.10), 1);
-    --aa-flash-cream: clamp(0, calc((var(--aa-progress, 0) - 0.77) / 0.08), 1);
+    --aa-flash-white: clamp(0, calc((var(--aa-progress, 0) - 0.64) / 0.10), 1);
+    --aa-flash-cream: clamp(0, calc((var(--aa-progress, 0) - 0.74) / 0.06), 1);
   }
   .aa-figma-hero[data-journey-organic][data-return-banner="true"] { --aa-flash-exposure: 0; --aa-flash-white: 0; --aa-flash-cream: 0; }
   .aa-figma-hero[data-journey-organic] .aa-cloud-descent { display: none !important; }
@@ -730,7 +738,7 @@ function journeyHead() {
       if (!hero) return true;
       if (hero.getAttribute('data-return-banner') === 'true') return true;
       var progress = Number(hero.style.getPropertyValue('--aa-progress') || 0);
-      return progress >= 0.85 || hero.getBoundingClientRect().bottom < window.innerHeight * 0.5;
+      return progress >= 0.8 || hero.getBoundingClientRect().bottom < window.innerHeight * 0.5;
     };
     var onScreen = function (el) {
       var rect = el.getBoundingClientRect();
