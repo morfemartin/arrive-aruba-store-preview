@@ -551,6 +551,7 @@ async function renderPage({ template, templateName, suffix = '', pageType, pathN
   if (useJourney) baseScope.content_for_header += journeyHead();
   const parts = [];
   let journeyOpen = false;
+  let handoffSections = 0;
   for (const id of tpl.order) {
     const conf = tpl.sections[id];
     if (conf.disabled) continue;
@@ -560,7 +561,13 @@ async function renderPage({ template, templateName, suffix = '', pageType, pathN
       journeyOpen = true;
       continue;
     }
-    parts.push(await renderSection(conf.type, `template--${THEME_ID}__${id}`, conf, baseScope));
+    let html = await renderSection(conf.type, `template--${THEME_ID}__${id}`, conf, baseScope);
+    if (journeyOpen && handoffSections < 2) {
+      // The first scenes after the flash enter with the handoff animation instead of the theme's reveal.
+      html = html.replace(/ data-reveal(?=[\s>])/g, ' data-handoff-reveal');
+      handoffSections += 1;
+    }
+    parts.push(html);
   }
   if (journeyOpen) parts.push('</div>');
   const html = await engine.render(layoutTpl, { content_for_layout: parts.join('\n') }, { globals: baseScope });
@@ -601,16 +608,104 @@ function journeyHead() {
   .template-index .site-header--overlay.is-scrolled { background: linear-gradient(to bottom, rgba(240,240,229,.42) 0%, rgba(240,240,229,.16) 54%, rgba(240,240,229,0) 100%); }
   .template-index .shopify-section-group-header-group { z-index: 100; }
   #shop > .shopify-section:first-child { position: relative; }
+
+  /* ── Handoff: overexposure flash instead of the misty descent ─────────────
+     journey-organic.js writes the scroll progress of the Journey (0→1) to
+     --aa-progress. The last rendered frames turn misty from ~0.58, so the flash
+     starts there: the window burns brighter (--aa-flash-exposure), a bloom grows
+     from the aperture until the frame is pure white (--aa-flash-white), and the
+     white settles into Cannoli Cream for the store (--aa-flash-cream). */
+  .aa-figma-hero[data-journey-organic] {
+    --aa-flash-exposure: clamp(0, calc((var(--aa-progress, 0) - 0.56) / 0.22), 1);
+    --aa-flash-white: clamp(0, calc((var(--aa-progress, 0) - 0.68) / 0.12), 1);
+    --aa-flash-cream: clamp(0, calc((var(--aa-progress, 0) - 0.84) / 0.12), 1);
+  }
+  .aa-figma-hero[data-journey-organic][data-return-banner="true"] { --aa-flash-exposure: 0; --aa-flash-white: 0; --aa-flash-cream: 0; }
+  .aa-figma-hero[data-journey-organic] .aa-cloud-descent { display: none !important; }
+  @media (min-width: 761px) {
+    /* Phones keep the prototype's filter-free visual for performance; the bloom covers them. */
+    .aa-figma-hero[data-journey-organic] .aa-figma-hero__window .aa-organic-visual {
+      filter:
+        brightness(calc(1 + var(--aa-flash-exposure) * 2.4))
+        saturate(calc(1 - var(--aa-flash-exposure) * 0.5))
+        contrast(calc(1 - var(--aa-flash-exposure) * 0.2)) !important;
+    }
+  }
+  .aa-figma-hero[data-journey-organic] .aa-figma-hero__window::after {
+    opacity: calc(var(--aa-flash-exposure) * 0.95);
+    transform: scale(calc(0.8 + var(--aa-flash-exposure) * 0.35));
+  }
+  .aa-figma-hero[data-journey-organic] .aa-figma-hero__sticky::before {
+    inset: -30%;
+    background: radial-gradient(ellipse 48% 56% at 50% 48%, #fff 0%, rgba(255,255,255,.92) 30%, rgba(255,253,246,.55) 58%, rgba(255,253,246,0) 80%);
+    mix-blend-mode: normal;
+    opacity: min(1, calc(var(--aa-flash-exposure) * 1.3));
+    transform: scale(calc(0.4 + var(--aa-flash-exposure) * 1.3));
+  }
+  .aa-figma-hero[data-journey-organic] .aa-figma-hero__sticky::after {
+    background: color-mix(in srgb, #f0f0e5 calc(var(--aa-flash-cream) * 100%), #ffffff);
+    opacity: max(var(--aa-flash-white), var(--aa-portal-white, 0));
+  }
+
+  /* ── Store entrance after the flash ─────────────────────────────────────── */
+  [data-handoff-reveal] {
+    opacity: 0;
+    transform: translateY(42px) scale(.965);
+    filter: blur(8px);
+    transition:
+      opacity .9s ease calc(var(--reveal-delay, 0s) * 1.6),
+      transform 1.1s cubic-bezier(.16,.84,.24,1) calc(var(--reveal-delay, 0s) * 1.6),
+      filter .9s ease calc(var(--reveal-delay, 0s) * 1.6);
+  }
+  [data-handoff-reveal].is-handoff-in { opacity: 1; transform: none; filter: none; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-handoff-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
+  }
 </style>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     var header = document.querySelector('[data-header].site-header--overlay');
     var hero = document.querySelector('.aa-figma-hero');
-    if (!header || !hero) return;
-    var update = function () { header.classList.toggle('is-scrolled', hero.getBoundingClientRect().bottom < 76); };
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
+    if (header && hero) {
+      // Over the white flash the light logo would vanish, so the header turns blue as the frame whitens.
+      var update = function () {
+        var progress = Number(hero.style.getPropertyValue('--aa-progress') || 0);
+        var white = hero.getAttribute('data-return-banner') !== 'true' && progress >= 0.74;
+        header.classList.toggle('is-scrolled', white || hero.getBoundingClientRect().bottom < 76);
+      };
+      new MutationObserver(update).observe(hero, { attributes: true, attributeFilter: ['style', 'data-return-banner'] });
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+
+    // Reveal the first store scenes once the flash has settled and they are on screen.
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-handoff-reveal]'));
+    if (!items.length) return;
+    var flashDone = function () {
+      if (!hero) return true;
+      if (hero.getAttribute('data-return-banner') === 'true') return true;
+      var progress = Number(hero.style.getPropertyValue('--aa-progress') || 0);
+      return progress >= 0.9 || hero.getBoundingClientRect().bottom < window.innerHeight * 0.5;
+    };
+    var visible = new Set();
+    var flush = function () {
+      if (!flashDone()) return;
+      visible.forEach(function (el) { el.classList.add('is-handoff-in'); });
+      visible.clear();
+    };
+    if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('is-handoff-in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        visible.add(entry.target);
+        io.unobserve(entry.target);
+      });
+      flush();
+    }, { rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+    window.addEventListener('scroll', flush, { passive: true });
+    if (hero) new MutationObserver(flush).observe(hero, { attributes: true, attributeFilter: ['style', 'data-return-banner'] });
   });
 </script>`;
 }
